@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cripta Frase</title>
+</head>
+<body>
+
+    <h2>Cripta Frase</h2>
+    <input id="frase" type="text" placeholder="Inserisci frase da criptare"><br><br>
+    <input id="scost" type="number" placeholder="Scostamento (es. 3)"><br><br>
+    <button onclick="elabora('c')">Cripta</button>
+
+    <h3 id="ris">Frase criptata: </h3>
+    <a href="decripta.html">Vai a decriptare</a>
+
+    <script>
+        function elabora(modo) {
+            let alf = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            let testo = frase.value.toUpperCase();
+            let s = parseInt(scost.value);
+            let out = "";
+
+            for (let i = 0; i < testo.length; i++) {
+                let pos = alf.indexOf(testo[i]);
+
+                switch (pos) {
+                    case -1:
+                        out += testo[i];
+                        break;
+                    default:
+                        let nuovaPos;
+                        if (modo == 'c') {
+                            nuovaPos = (pos + s) % 26;
+                        } else {
+                            nuovaPos = (pos - s) % 26;
+                        }
+                        if (nuovaPos < 0) nuovaPos += 26;
+                        out += alf[nuovaPos];
+                }
+            }
+
+            ris.innerText = "Frase criptata: " + out;
+        }
+    </script>
+
+</body>
+</html>
